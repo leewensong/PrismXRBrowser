@@ -1,0 +1,8 @@
+{
+  "name": "PrismXR Browser",
+  "description": "A Chrome-inspired WebXR & WebGPU spatial browser designed for Meta Quest 3S and Android XR with multi-window arc layout, tabs, omnibox, bookmarks, history, virtual keyboard, and studio PBR workspace.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

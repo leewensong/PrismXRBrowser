@@ -1,0 +1,289 @@
+@import url('https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=swap');
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  font-family: 'Google Sans', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  background-color: #090d16;
+  color: #f1f5f9;
+  line-height: 24px;
+  overscroll-behavior: none;
+}
+
+body {
+  background-image: url('bg.svg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+a {
+  color: #7eb6ff;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+button {
+  cursor: pointer;
+  pointer-events: auto;
+  font-family: inherit;
+}
+
+.background-image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  pointer-events: none;
+}
+
+#XRButtonWrapper {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 1.8rem;
+  text-align: center;
+  pointer-events: none;
+}
+
+#XRButtonWrapper > * {
+  pointer-events: auto;
+}
+
+#XRButtonWrapper h1 {
+  font-weight: 500;
+  font-size: 2.6rem;
+  margin: 0;
+  color: #f8fafc;
+  letter-spacing: -0.02rem;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.35);
+}
+
+.XRButton {
+  background: linear-gradient(135deg, #d4e8ff 40%, #b9c8ff 100%);
+  color: #0b1220;
+  border: none;
+  cursor: pointer;
+  text-transform: none;
+  border-radius: 9999px;
+  font-family: 'Google Sans', sans-serif;
+  font-weight: 500;
+  font-size: 1.35rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  padding: 22px 44px;
+  min-width: 260px;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.28);
+}
+
+.XRButton::after {
+  content: '';
+  display: block;
+  width: 24px;
+  height: 24px;
+  background: url("data:image/svg+xml,%3Csvg width='28' height='28' viewBox='0 0 28 28' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M13.9998 4.66699L12.3548 6.31199L18.8648 12.8337H4.6665V15.167H18.8648L12.3548 21.6887L13.9998 23.3337L23.3332 14.0003L13.9998 4.66699Z' fill='%230b1220'/%3E%3C/svg%3E")
+    no-repeat center center;
+  background-size: contain;
+}
+
+.XRButton:hover {
+  transform: scale(1.02);
+  box-shadow: 0 10px 32px rgba(0, 0, 0, 0.34);
+}
+
+.XRButton:active {
+  transform: scale(0.98);
+}
+
+/* Compact Collapsible Bottom Companion HUD (Zero backdrop-filter over WebGL/WebGPU) */
+.prism-hud-root {
+  position: fixed;
+  inset: 0;
+  z-index: 25;
+  pointer-events: none;
+}
+
+.prism-hud-root[hidden] {
+  display: none;
+}
+
+.prism-spec-badge {
+  position: fixed;
+  top: 14px;
+  left: 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 12px;
+  border-radius: 10px;
+  background: rgba(15, 20, 32, 0.9);
+  border: 1px solid rgba(148, 174, 224, 0.24);
+  color: #e2e8f0;
+  font-size: 13px;
+  line-height: 1.2;
+  pointer-events: auto;
+}
+
+.prism-spec-title {
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: #ffffff;
+}
+
+.prism-spec-chip {
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: rgba(79, 140, 255, 0.2);
+  color: #93c5fd;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.prism-spec-meta {
+  color: #94a3b8;
+  font-size: 12px;
+}
+
+.prism-dock-wrap {
+  position: fixed;
+  left: 50%;
+  bottom: 14px;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  max-width: min(1140px, 96vw);
+  pointer-events: none;
+}
+
+.prism-collapse-btn {
+  pointer-events: auto;
+  border: 1px solid rgba(148, 174, 224, 0.28);
+  background: rgba(15, 20, 32, 0.92);
+  color: #cbd5e1;
+  font-size: 12px;
+  font-weight: 500;
+  padding: 4px 12px;
+  border-radius: 999px;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.prism-collapse-btn:hover {
+  background: rgba(30, 41, 59, 0.96);
+  color: #ffffff;
+}
+
+.prism-dock-bar {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 6px;
+  padding: 7px 10px;
+  border-radius: 14px;
+  background: rgba(15, 20, 32, 0.94);
+  border: 1px solid rgba(148, 174, 224, 0.26);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.42);
+  max-width: 96vw;
+  overflow-x: auto;
+}
+
+.prism-dock-bar[hidden] {
+  display: none;
+}
+
+.prism-url-form {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 240px;
+  flex: 1 1 280px;
+}
+
+.prism-url-input {
+  width: 100%;
+  min-width: 170px;
+  height: 30px;
+  padding: 0 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(148, 174, 224, 0.28);
+  background: #0b101c;
+  color: #f8fafc;
+  font-size: 13px;
+  font-family: inherit;
+  outline: none;
+}
+
+.prism-url-input:focus {
+  border-color: #4f8cff;
+}
+
+.prism-btn {
+  height: 30px;
+  padding: 0 9px;
+  border-radius: 8px;
+  border: 1px solid rgba(148, 174, 224, 0.2);
+  background: rgba(255, 255, 255, 0.06);
+  color: #e2e8f0;
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background-color 0.14s ease, border-color 0.14s ease;
+}
+
+.prism-btn:hover:not(:disabled) {
+  background: rgba(79, 140, 255, 0.24);
+  border-color: rgba(147, 197, 253, 0.45);
+}
+
+.prism-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.prism-btn-primary {
+  background: #2563eb;
+  border-color: #3b82f6;
+  color: #ffffff;
+}
+
+.prism-btn-primary:hover:not(:disabled) {
+  background: #3b82f6;
+}
+
+.prism-btn.is-active {
+  background: rgba(79, 140, 255, 0.36);
+  border-color: #60a5fa;
+  color: #ffffff;
+}
+
+.prism-btn.is-starred {
+  color: #facc15;
+  border-color: rgba(250, 204, 21, 0.45);
+}
+
